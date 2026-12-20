@@ -2,11 +2,6 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-/* live clock, Central Time */
-const fmt = new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', hour:'numeric', minute:'2-digit'});
-const clock = $('#clock');
-if (clock) { const tick = () => { clock.textContent = fmt.format(new Date()); }; tick(); setInterval(tick, 30000); }
-
 /* prefilling the booking form */
 const fillIssue = (text, place) => {
   const f = $('#f-issue');
@@ -19,6 +14,7 @@ document.addEventListener('click', e => {
   if (!a) return;
   fillIssue(a.dataset.issue);
   if (/^Fleet/.test(a.dataset.issue)) document.querySelectorAll('.tag-b').forEach(b => { if (b.textContent === 'Fleet') { b.setAttribute('aria-pressed', 'true'); syncTags(); } });
+  if (/^Urgent/.test(a.dataset.issue)) $('#f-time').selectedIndex = 0;
 });
 
 /* car systems diagram */
@@ -74,7 +70,7 @@ const show = id => {
     <ul>${s.signs.map(x => `<li><svg class="i"><use href="#i-alert"/></svg>${esc(x)}</li>`).join('')}</ul>
     <h4>What we check</h4><p>${esc(s.check)}</p>
     <div class="tags">${s.svc.map(x => `<span>${esc(x)}</span>`).join('')}</div>
-    <a class="btn red" href="#book" data-issue="${esc(s.name)} — ">Get help with this <svg class="i"><use href="#i-arrow"/></svg></a>`;
+    <a class="btn red" href="#book" data-issue="${esc(s.name)} — ">Get help with this<span class="ar"><svg class="i"><use href="#i-arrow"/></svg></span></a>`;
 };
 const onPick = e => { const t = e.target.closest('[data-id]'); if (t) show(t.dataset.id); };
 $('#spots').addEventListener('click', onPick);
@@ -147,29 +143,19 @@ const SVC = [
     ['Transmission service','Diagnostics, repair or replacement after review.'],
     ['Fuel systems','Fuel delivery problems that leave a vehicle stalling or struggling under load.']]}
 ];
-// line illustrations for each group card (stroke = ink, soft fill = accent)
-const ART = [
-  // diagnostic scanner with a cable
-  `<rect class="f" x="22" y="14" width="58" height="76" rx="8"/><rect x="22" y="14" width="58" height="76" rx="8"/><rect x="30" y="24" width="42" height="30" rx="3"/>
-   <path d="M34 44l6-8 6 10 6-14 6 8 6-4"/><circle cx="40" cy="70" r="5"/><circle cx="62" cy="70" r="5"/><path d="M51 90v6c0 10 14 10 22 4s20-8 28-2"/><rect class="f" x="100" y="92" width="22" height="14" rx="3"/><rect x="100" y="92" width="22" height="14" rx="3"/><path d="M106 92v-5M116 92v-5"/>`,
-  // oil can with a drop
-  `<path class="f" d="M20 58h58l8 40H28z"/><path d="M20 58h58l8 40H28z"/><path d="M38 58v-10h22v10M44 48v-6h10v6"/><path d="M78 66l30-18 8 4-30 22"/><path d="M14 66c-6 0-8 6-8 12s4 14 14 14"/>
-   <path class="f" d="M118 64c0 0-6 9-6 13a6 6 0 0 0 12 0c0-4-6-13-6-13z"/><path d="M118 64c0 0-6 9-6 13a6 6 0 0 0 12 0c0-4-6-13-6-13z"/><path d="M36 78h32"/>`,
-  // brake disc and wrench
-  `<circle class="f" cx="56" cy="62" r="38"/><circle cx="56" cy="62" r="38"/><circle cx="56" cy="62" r="13"/><circle cx="56" cy="62" r="4"/>
-   <circle cx="56" cy="38" r="2.5"/><circle cx="80" cy="62" r="2.5"/><circle cx="56" cy="86" r="2.5"/><circle cx="32" cy="62" r="2.5"/><path d="M24 34a42 42 0 0 1 22-12"/>
-   <path d="M96 16a12 12 0 0 0-10 16l-24 24 6 6 24-24a12 12 0 0 0 16-10l-7 3-5-5z"/>`
+// one card per group: its services on the left (each row starts a booking for that service), a photo on the right
+const SVC_IMG = [
+  ['faq-scan', 'A mechanic checking a car’s diagnostics on a laptop'],
+  ['price-3', 'Oil being poured into an engine'],
+  ['trust-engine', 'A mechanic’s hands tightening a bolt with a wrench']
 ];
-// services: one column per group so all 17 are visible at once; each row starts a booking for that service
-const SVC_IC = [
-  '<circle cx="10.5" cy="10.5" r="7"/><path d="m21 21-5.5-5.5M6.5 10.5h2l1-2.5 2 5 1-2.5h1.5"/>',
-  '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5A2.5 2.5 0 0 0 12 17"/>',
-  '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.3-.4-.4-2.3z"/>'
-];
-let svcNo = 0;
-$('#svc').innerHTML = SVC.map((c, gi) => `<article class="svx-col">
-  <header class="svx-ch"><span class="svx-ic"><svg class="i" viewBox="0 0 24 24">${SVC_IC[gi]}</svg></span><h3>${esc(c.g)}</h3><p>${c.items.length} services</p></header>
-  <ul class="svx-list">${c.items.map(([n, d]) => `<li><a href="#book" data-issue="${esc(n)} — "><span class="svx-no">${String(++svcNo).padStart(2, '0')}</span><span class="svx-t"><b>${esc(n)}</b><small>${esc(d)}</small></span><svg class="i"><use href="#i-arrow"/></svg></a></li>`).join('')}</ul>
+$('#svc').innerHTML = SVC.map((c, gi) => `<article class="svc-card" style="--i:${gi}">
+  <div class="svc-main">
+    <div class="svc-top"><span class="svc-no">${String(gi + 1).padStart(2, '0')}</span><span class="svc-count">${c.items.length} services</span></div>
+    <h3>${esc(c.g)}</h3>
+    <ul class="svc-list">${c.items.map(([n, d]) => `<li><a href="#book" data-issue="${esc(n)} — "><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><span><b>${esc(n)}</b><small>${esc(d)}</small></span><svg class="i"><use href="#i-arrow"/></svg></a></li>`).join('')}</ul>
+  </div>
+  <figure class="svc-img"><picture><source type="image/webp" srcset="assets/img/${SVC_IMG[gi][0]}.webp?v=g1"><img src="assets/img/${SVC_IMG[gi][0]}.jpg?v=g1" alt="${esc(SVC_IMG[gi][1])}" loading="lazy" decoding="async"></picture></figure>
 </article>`).join('');
 
 /* service-area map + checker */
@@ -296,7 +282,8 @@ $('#f-city').addEventListener('input', e => {
   });
 }
 
-/* makes: names only, as plain text (no manufacturer logos). The list illustrates "U.S., Asian and European makes"; edit it freely */
+/* makes: each tile shows the make's logo (assets/makes/<name>.svg, from the MIT-licensed @cardog-icons/core set) and its name.
+   The list illustrates "U.S., Asian and European makes"; to add a make, add its name here and a logo file of the same name */
 {
   const MAKES = [
     ['Ford', 'Chevrolet', 'GMC', 'Dodge', 'Jeep', 'Ram', 'Chrysler', 'Cadillac', 'Buick', 'Lincoln', 'Toyota', 'Honda', 'Nissan', 'Hyundai', 'Kia'],
@@ -304,46 +291,28 @@ $('#f-city').addEventListener('input', e => {
   ];
   const rows = $('#mk-rows');
   rows.innerHTML = MAKES.map((row, i) => {
-    const set = dup => `<ul class="mk-set"${dup ? ' aria-hidden="true"' : ''}>${row.map(m => `<li>${m}</li>`).join('')}</ul>`;
+    const set = dup => `<ul class="mk-set"${dup ? ' aria-hidden="true"' : ''}>${row.map(m => `<li><img src="assets/makes/${m.toLowerCase().replace(/[^a-z]+/g, '-')}.svg" alt="" width="40" height="40" loading="lazy" decoding="async">${m}</li>`).join('')}</ul>`;
     return `<div class="mk-row${i ? ' rev' : ''}"><div class="mk-move">${set()}${set(true)}</div></div>`;
   }).join('');
   if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => rows.classList.toggle('on', e.isIntersecting)).observe(rows);
 }
 
 /* reviews: the Google rating card shows by default. Add reviews here only with the reviewer's permission
-   (Google's terms don't allow copying review text); once this list has entries, the scrolling rows appear.
-   Each review: {name, quote, stars (1-5), date: 'MM/DD/YYYY', video: 'assets/...mp4' (optional), poster: 'assets/...jpg' (optional)} */
+   (Google's terms don't allow copying review text); once this list has entries, the cards appear under the rating.
+   Each review: {name, quote, stars (1-5), date: 'MM/DD/YYYY'} */
 const REVIEWS = [];
-const SLOTS = 5;
-const starRow = n => `<span class="rw-stars" aria-label="${n} out of 5 stars">${Array.from({length: 5}, (_, i) => `<svg class="i${i < n ? '' : ' off'}"><use href="#i-star"/></svg>`).join('')}</span>`;
-// each card: the quote, who wrote it, and the star rating as five short bars
-const rvCard = (r, i) => {
-  const n = r ? Math.max(1, Math.min(5, r.stars || 5)) : 5;
-  const bars = `<span class="rv-bars" aria-hidden="true">${Array.from({length: 5}, (_, k) => `<i${k < n ? ' class="on"' : ''}></i>`).join('')}</span>`;
-  const pill = `<span class="rv-pill"><svg class="i"><use href="#i-star"/></svg>${n} of 5<span class="sr-only"> stars</span></span>`;
-  if (!r) return `<article class="rv-card slot">
-      <header><span class="rv-av">?</span><span><small>Google review</small><strong>Customer name</strong></span><span class="rv-slot">Review slot</span></header>
-      <blockquote>“Paste a real customer review here.”</blockquote>
-      <p class="rv-meta">MM/DD/YYYY</p>
-      <div class="rv-foot">${pill}${bars}</div>
-    </article>`;
-  return `<article class="rv-card">
-      <header><span class="rv-av">${esc(r.name.trim()[0] || '?')}</span><span><small>${r.video ? 'Video review' : 'Google review'}</small><strong>${esc(r.name)}</strong></span></header>
+if (REVIEWS.length) {
+  const list = $('#rv-list');
+  list.innerHTML = REVIEWS.map(r => {
+    const n = Math.max(1, Math.min(5, r.stars || 5));
+    return `<article class="rv-card">
+      <header><span class="rv-av">${esc(r.name.trim()[0] || '?')}</span><span><small>Google review</small><strong>${esc(r.name)}</strong></span></header>
       <blockquote>“${esc(r.quote)}”</blockquote>
-      <p class="rv-meta">${esc(r.date || '')}${r.video ? ` · <a href="${esc(r.video)}" target="_blank" rel="noopener">Watch the video</a>` : ''}</p>
-      <div class="rv-foot">${pill}${bars}</div>
+      <span class="stars" role="img" aria-label="${n} out of 5 stars">${'<svg class="i"><use href="#i-star"/></svg>'.repeat(n)}</span>
+      <p class="rv-meta">${esc(r.date || '')}</p>
     </article>`;
-};
-{
-  const cards = Array.from({length: Math.max(SLOTS, REVIEWS.length)}, (_, i) => rvCard(REVIEWS[i], i));
-  // each row holds its cards twice so it can loop with no jump; the copy is hidden from screen readers
-  const row = list => `<div class="rv-set">${list.join('')}</div><div class="rv-set" aria-hidden="true" inert>${list.join('')}</div>`;
-  $('#rv-a').innerHTML = row(cards);
-  $('#rv-b').innerHTML = row([...cards.slice(Math.ceil(cards.length / 2)), ...cards.slice(0, Math.ceil(cards.length / 2))]);
-  const rows = $('.rv-rows');
-  rows.hidden = !REVIEWS.length;
-  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => rows.classList.toggle('on', e.isIntersecting)).observe(rows);
-  else rows.classList.add('on');
+  }).join('');
+  list.hidden = false;
 }
 
 /* FAQ */
@@ -372,118 +341,66 @@ $('#form').addEventListener('submit', e => {
   e.preventDefault();
   const f = e.target, ok = $('#ok');
   const bad = [...f.querySelectorAll('[required]')].find(x => x.type === 'checkbox' ? !x.checked : !x.value.trim());
-  if (bad) { bad.focus(); ok.className = 'ok show'; ok.style.background = 'color-mix(in srgb,var(--red) 10%,transparent)'; ok.style.borderColor = 'var(--red)'; ok.textContent = 'Please fill in ' + (bad.labels[0]?.textContent.trim().toLowerCase() || 'the highlighted field') + '.'; return; }
+  if (bad) { bad.focus(); ok.className = 'ok show'; ok.style.background = '#d1202b1a'; ok.style.borderColor = 'var(--red)'; ok.textContent = 'Please fill in ' + (bad.labels[0]?.textContent.trim().toLowerCase() || 'the highlighted field') + '.'; return; }
   ok.removeAttribute('style'); ok.className = 'ok show';
   ok.textContent = 'Thanks, ' + $('#f-name').value.trim().split(' ')[0] + ' — your request is ready. In this design preview nothing is sent; on the live site it would go straight to the shop for confirmation.';
 });
 
-/* scroll motion: sections fade up as they come into view, numbers count up, lines and bars fill */
+/* scroll motion: things fade up as they come into view, numbers count up, and marked sentences light up word by word */
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// sentences marked data-words are split into words; the split is undone before machine translation, which needs whole sentences
+const splitWords = () => document.querySelectorAll('[data-words]').forEach(el => {
+  if (el._txt) return;
+  el._txt = el.textContent.trim();
+  el.innerHTML = el._txt.split(/\s+/).map(w => `<span class="w">${esc(w)}</span>`).join(' ');
+});
+const joinWords = () => document.querySelectorAll('[data-words]').forEach(el => { if (el._txt) { el.textContent = el._txt; el._txt = ''; } });
 (() => {
   const hdr = $('.hdr');
   const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, {passive: true}); onScroll();
 
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window) || calm) return;
   document.documentElement.classList.add('motion');
 
-  // [container, which children fade up ('self' = the container itself), ms between children]
-  const GROUPS = [
-    ['.ct-head', ':scope > *', 80],
-    ['.ct-grid', ':scope > .ct-card', 60],
-    ['.ct-chips', 'self'],
-    ['.mk-head', ':scope > *', 80],
-    ['.sos-in', ':scope > *', 90],
-    ['.svx-head', ':scope > *', 80],
-    ['.svx-grid', ':scope > .svx-col', 110],
-    ['.svx-foot', 'self'],
-    ['.why-head', ':scope > *', 80],
-    ['.tb-grid', ':scope > .tb', 120],
-    ['.tb-mini', 'self'],
-    ['.hw-head', ':scope > *', 80],
-    ['.hw-steps', ':scope > .hw-step', 110],
-    ['.area-side', ':scope > *', 80],
-    ['.smap-wrap', 'self'],
-    ['.rv-google', 'self'],
-    ['.head', ':scope > div > *, :scope > .btn', 80],
-    ['.vx-head', ':scope > *', 80],
-    ['.vx-about-head', ':scope > *', 80],
-    ['.vx-about-after', 'self'],
-    ['.mob-head', ':scope > *', 80],
-    ['.mob-foot', ':scope > *', 80],
-    ['.vx-trust-top', ':scope > *', 80],
-    ['.vx-trust-photo', 'self'],
-    ['.vx-stats', ':scope > .vx-stat', 100],
-    ['.vx-faq-side', ':scope > *', 80],
-    ['.faq', ':scope > details', 60],
-    ['.svc-card ul', ':scope > li', 40],
-    ['.makes', 'self'],
-    ['.on-price-head', ':scope > *', 80],
-    ['.price', ':scope > .card', 110],
-    ['.steps', ':scope > .step', 120],
-    ['.disc', 'self'],
-    ['.bento', ':scope > *', 110],
-    ['.b-intro', ':scope > p, :scope > h2', 80],
-    ['.b-small', ':scope > *', 120],
-    ['.book > div:first-child', ':scope > *', 80],
-    ['#form', 'self'],
-    ['.cmp-head', ':scope > *', 80],
-    ['.cmp-scroll', 'self'],
-    ['.ft-main', ':scope > *', 100],
-    ['.rv-head', ':scope > *', 80],
-    ['.rv-body', ':scope > *', 120],
-    ['.tk-foot', 'self'],
-    ['.faqgrid > div:first-child', ':scope > *', 80],
-    ['.faq', ':scope > details', 60],
-    ['.sos .wrap', ':scope > *', 100],
-    ['footer', '.bigword']
-  ];
-  // elements that only need to know they're in view (they animate through their own CSS)
-  const MARKS = ['.bars', '#map', '.book-photo'];
+  const items = new Set();
+  document.querySelectorAll('[data-rv]').forEach(el => items.add(el));
+  document.querySelectorAll('[data-rv-kids]').forEach(box => [...box.children].forEach((el, i) => { el.style.setProperty('--dl', `${Math.min(i, 7) * 80}ms`); items.add(el); }));
+  items.forEach(el => el.classList.add('rvx'));
 
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    io.unobserve(e.target);
-    const t = e.target;
-    (t._items || [t]).forEach(el => el.classList.add('in'));
-    t.querySelectorAll?.('[data-count]').forEach(countUp);
-    if (t.matches('[data-count]')) countUp(t);
-  }), {threshold: .15, rootMargin: '0px 0px -8% 0px'});
-
-  GROUPS.forEach(([sel, kids, step = 0]) => document.querySelectorAll(sel).forEach(box => {
-    const items = kids === 'self' ? [box] : [...box.querySelectorAll(kids)];
-    items.forEach((el, i) => { el.classList.add('rv'); el.style.setProperty('--dl', `${i * step}ms`); });
-    box._items = items;
-  }));
-  MARKS.forEach(sel => document.querySelectorAll(sel).forEach(el => { el._items = [...(el._items || []), el]; }));
-
-  // count-up figures: the first number in the element counts up from zero
-  const COUNT = ['.card .fig', '.offer .fig', '.ten', '.vx-fig'];
-  const textWithNumber = el => [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue));
-  COUNT.forEach(sel => document.querySelectorAll(sel).forEach(el => {
-    const node = textWithNumber(el);
-    if (!node) return;
-    const [, pre, num, post] = node.nodeValue.match(/^(\D*)(\d+)(.*)$/s) || [];
-    if (!num) return;
-    el.dataset.count = num;
-    el._count = {node, pre, post, to: +num};
-  }));
-  function countUp(el) {
-    const c = el._count; if (!c || c.done) return; c.done = true;
-    const t0 = performance.now(), dur = 1100;
+  const countUp = el => {
+    const to = +el.dataset.count, t0 = performance.now(), dur = 1200;
     const step = now => {
-      const p = Math.min(1, (now - t0) / dur), v = Math.round(c.to * (1 - Math.pow(1 - p, 3)));
-      c.node.nodeValue = c.pre + v + c.post;
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
-  }
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    io.unobserve(e.target);
+    e.target.classList.add('in');
+    if (e.target.matches('[data-count]')) countUp(e.target);
+  }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+
+  // word-by-word: each sentence lights up as it travels up the screen
+  if (localStorage.getItem('ms-lang') !== 'es') splitWords();
+  let raf = 0;
+  const words = () => {
+    raf = 0;
+    document.querySelectorAll('[data-words]').forEach(el => {
+      const ws = el.querySelectorAll('.w'); if (!ws.length) return;
+      const r = el.getBoundingClientRect(), p = (innerHeight * .9 - r.top) / (innerHeight * .5);
+      ws.forEach((w, i) => w.classList.toggle('on', i / ws.length < p));
+    });
+  };
+  addEventListener('scroll', () => { raf ||= requestAnimationFrame(words); }, {passive: true});
 
   whenRevealed(() => {
-    const watched = new Set();
-    GROUPS.forEach(([sel]) => document.querySelectorAll(sel).forEach(el => watched.add(el)));
-    MARKS.forEach(sel => document.querySelectorAll(sel).forEach(el => watched.add(el)));
-    document.querySelectorAll('[data-count]').forEach(el => watched.add(el));
-    watched.forEach(el => io.observe(el));
+    items.forEach(el => io.observe(el));
+    document.querySelectorAll('[data-count], #map').forEach(el => io.observe(el));
+    words();
   });
 })();
 
@@ -498,102 +415,14 @@ $('#form').addEventListener('submit', e => {
   b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
   panel.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) { set(false); b.focus(); } });
-  matchMedia('(min-width: 1061px)').addEventListener?.('change', e => e.matches && set(false));
-})();
-
-/* fleet: six ticket cards sit in a tilted pile, then deal themselves out into a grid once they come into view (wide screens) */
-(() => {
-  const sec = $('.tk-sec'); if (!sec) return;
-  const grid = sec.querySelector('.tk-grid'), cards = [...sec.querySelectorAll('.tk')];
-  // the ticket notches sit level with each card's dashed line, wherever the text wraps
-  const notch = () => cards.forEach(c => c.firstElementChild.style.setProperty('--ny', `${c.querySelector('.tk-fix').offsetTop}px`));
-  if ('ResizeObserver' in window) { const ro = new ResizeObserver(notch); cards.forEach(c => ro.observe(c)); }
-  notch();
-  const mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-  if (!('IntersectionObserver' in window)) return;
-  // offsets ignore transforms, so this reads each card's final grid spot; the pile sits at the grid's centre
-  const measure = () => {
-    if (sec.classList.contains('dealt')) return;
-    // phones, narrow windows and reduced motion get the plain grid with no pile
-    if (!mq.matches) { sec.classList.remove('deal'); return; }
-    const gx = grid.clientWidth / 2, gy = grid.clientHeight / 2;
-    cards.forEach((c, i) => {
-      c.style.setProperty('--dx', `${Math.round(gx - c.offsetLeft - c.offsetWidth / 2)}px`);
-      c.style.setProperty('--dy', `${Math.round(gy - c.offsetTop - c.offsetHeight / 2)}px`);
-      c.style.setProperty('--td', `${(cards.length - 1 - i) * 120}ms`); // the top card leaves first
-    });
-    sec.classList.add('deal');
-  };
-  measure();
-  addEventListener('resize', measure); mq.addEventListener?.('change', measure); document.fonts?.ready.then(measure);
-  const io = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
-    setTimeout(() => sec.classList.add('dealt'), 250);
-  }, {threshold: .55});
-  io.observe(grid);
-})();
-
-/* about: the photo (or clip) under the heading grows to fill the screen while the section is pinned */
-(() => {
-  const sec = $('.vx-about'); if (!sec) return;
-  const media = sec.querySelector('.vx-media'), head = sec.querySelector('.vx-about-head');
-  // optional clip: put a video in assets/video/ and set data-video="assets/video/your-clip.mp4" on .vx-media
-  const src = media.dataset.video;
-  if (src) {
-    const v = document.createElement('video');
-    Object.assign(v, {muted: true, loop: true, playsInline: true, preload: 'auto'});
-    v.setAttribute('playsinline', ''); v.setAttribute('muted', '');
-    v.addEventListener('loadeddata', () => {
-      media.querySelector('picture').replaceWith(v); v.play().catch(() => {});
-      const b = media.querySelector('.vx-play'); b.hidden = false;
-      b.addEventListener('click', () => {
-        v.paused ? v.play() : v.pause();
-        b.classList.toggle('paused', v.paused); b.setAttribute('aria-label', v.paused ? 'Play video' : 'Pause video');
-      });
-    }, {once: true});
-    v.src = src;
-  }
-  const mq = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
-  let raf = 0;
-  const upd = () => {
-    raf = 0;
-    if (!sec.classList.contains('pin')) return;
-    const p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / (innerHeight * 1.15)));
-    sec.style.setProperty('--p', (1 - Math.pow(1 - p, 2)).toFixed(3));
-  };
-  const measure = () => {
-    sec.classList.toggle('pin', mq.matches);
-    if (!mq.matches) return;
-    const w0 = Math.min(560, innerWidth * .46);
-    sec.style.setProperty('--w0', `${Math.round(w0)}px`);
-    sec.style.setProperty('--h0', `${Math.round(w0 * .58)}px`);
-    sec.style.setProperty('--t0', `${head.offsetTop + head.offsetHeight + 34}px`);
-    upd();
-  };
-  addEventListener('scroll', () => { raf ||= requestAnimationFrame(upd); }, {passive: true});
-  addEventListener('resize', measure); mq.addEventListener?.('change', measure); addEventListener('load', measure);
-  document.fonts?.ready.then(measure);
-  measure();
-})();
-
-/* how it works: light up the step in the middle of the screen and change the stack to match */
-(() => {
-  const iso = $('.iso'), steps = [...document.querySelectorAll('.tl-step')];
-  if (!iso || !steps.length || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    steps.forEach(s => s.classList.toggle('on', s === e.target));
-    iso.dataset.s = e.target.dataset.s;
-  }), {rootMargin: '-48% 0px -48% 0px'});
-  steps.forEach(s => io.observe(s));
+  matchMedia('(min-width: 1181px)').addEventListener?.('change', e => e.matches && set(false));
 })();
 
 /* one-click Spanish: Google's website translator, loaded only when someone asks for it */
 (() => {
   const btn = $('#xlate'), txt = btn.querySelector('.xl-txt'), KEY = 'ms-lang';
   // keep brand marks, the live clock and the email address as they are
-  document.querySelectorAll('.logo, .mark, #clock, .ld-coin, a[href^="mailto:"], .mq strong:not(.tr), #map, .tb-seal, .hw-num').forEach(el => { el.translate = false; el.classList.add('notranslate'); });
+  document.querySelectorAll('.logo, .mark, .ld-logo, a[href^="mailto:"], .mq strong:not(.tr), #map, .svc-no, .stat-no').forEach(el => { el.translate = false; el.classList.add('notranslate'); });
   let ready = null;
   const load = () => ready ||= new Promise((res, rej) => {
     window.msTranslateInit = () => {
@@ -627,6 +456,7 @@ $('#form').addEventListener('submit', e => {
   };
   const toSpanish = async () => {
     btn.classList.add('busy');
+    joinWords();
     try {
       await load();
       const c = await combo();
@@ -646,6 +476,7 @@ $('#form').addEventListener('submit', e => {
     }
     clearCookie();
     if (restore) restore.click(); else location.reload();
+    if (document.documentElement.classList.contains('motion')) setTimeout(splitWords, 600);
   };
   btn.addEventListener('click', () => {
     if (btn.classList.contains('busy')) return; // a switch is still running
@@ -654,52 +485,55 @@ $('#form').addEventListener('submit', e => {
   if (localStorage.getItem(KEY) === 'es') toSpanish(); else show('en');
 })();
 
-/* mobile repair: when the road comes into view, the M&S van drives up to each stop in turn and that place lights up */
-(() => {
-  const sec = $('.mob'); if (!sec) return;
-  const road = sec.querySelector('.mob-road'), van = sec.querySelector('.mob-van');
-  const pins = [...sec.querySelectorAll('.mob-pin')], stops = [...sec.querySelectorAll('.mob-stop')];
-  const wait = ms => new Promise(r => setTimeout(r, ms));
-  // on wide screens each pin sits over the middle of its card; when the cards stack, the CSS positions win
-  const lay = () => {
-    const row = stops.length === 3 && stops[0].offsetTop === stops[2].offsetTop;
-    const r = road.getBoundingClientRect();
-    pins.forEach((p, i) => {
-      if (!row) { p.style.left = ''; return; }
-      const c = stops[i].getBoundingClientRect(); p.style.left = `${c.left + c.width / 2 - r.left}px`;
-    });
-  };
-  // the van's nose stops just short of the pin
-  const spot = i => {
-    const r = road.getBoundingClientRect(), p = pins[i].getBoundingClientRect();
-    return Math.max(0, p.left + p.width / 2 - r.left - van.offsetWidth - 6);
-  };
-  const park = (i, dur) => { van.style.setProperty('--dur', `${dur}ms`); van.style.setProperty('--x', `${spot(i)}px`); };
-  const light = i => { pins[i].classList.add('on'); stops[i].classList.add('on'); };
-  let state = 'wait';
-  lay();
-  addEventListener('resize', () => { lay(); if (state === 'done') park(pins.length - 1, 0); });
-  document.fonts?.ready.then(lay);
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    pins.forEach((_, i) => light(i)); park(pins.length - 1, 0); state = 'done'; return;
-  }
-  sec.classList.add('anim');
-  const drive = async () => {
-    state = 'driving';
-    for (let i = 0; i < pins.length; i++) {
-      const dur = i === 0 ? 1500 : 1250;
-      van.classList.add('moving'); park(i, dur);
-      await wait(dur);
-      van.classList.remove('moving'); light(i);
-      await wait(i === pins.length - 1 ? 0 : 650);
+/* route lines: the red line draws itself as you scroll, lighting each pin it passes.
+   In the mobile-repair section the M&S van rides the line and each stop's card lights up as the van reaches it. */
+document.querySelectorAll('[data-route]').forEach(box => {
+  const svg = box.querySelector('svg'), base = box.querySelector('.rt-base'), line = box.querySelector('.rt-line');
+  const van = box.querySelector('.rt-van'), pins = [...box.querySelectorAll('.rt-pin')];
+  const stops = van ? [...document.querySelectorAll('.mob-stop')] : [], cards = van && document.querySelector('.mob-stops');
+  const [, , VW, VH] = svg.getAttribute('viewBox').split(' ').map(Number);
+  const D = line.getAttribute('d');
+  let len = 0, marks = [], idle = 0, raf = 0;
+  const draw = () => {
+    raf = 0;
+    if (!len) return;
+    let p = 1;
+    if (!calm) {
+      if (cards) { // the van reaches the middle pin once a bit more than half of the cards under the line is on screen
+        const c = cards.getBoundingClientRect(), mid = marks[Math.floor(marks.length / 2)] || .5;
+        p = (innerHeight - c.top) / c.height * (mid / .58);
+      } else { const r = box.getBoundingClientRect(); p = (innerHeight * .88 - r.top) / (innerHeight * .62); }
+      p = Math.max(0, Math.min(1, p));
     }
-    state = 'done';
+    line.style.strokeDashoffset = len * (1 - p);
+    pins.forEach((pin, i) => { if (p >= marks[i] - .004) { pin.classList.add('on'); stops[i]?.classList.add('on'); } });
+    if (van) { const at = line.getPointAtLength(len * p); van.style.left = `${at.x}px`; van.style.top = `${at.y}px`; }
   };
-  const io = new IntersectionObserver(es => {
-    if (es.some(e => e.isIntersecting)) { io.disconnect(); lay(); drive(); }
-  }, {threshold: .6});
-  io.observe(road);
-})();
+  // the path is redrawn in real pixels for the current width, so its length and the pin positions are exact
+  const lay = () => {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    let k = 0;
+    const d = D.replace(/-?\d+(\.\d+)?/g, n => ((k++ % 2 ? H / VH : W / VW) * n).toFixed(1));
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.removeAttribute('preserveAspectRatio');
+    base.setAttribute('d', d); line.setAttribute('d', d);
+    len = line.getTotalLength();
+    marks = pins.map(pin => {
+      const x = pin.dataset.x / VW * W; let lo = 0, hi = len;
+      for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2; line.getPointAtLength(mid).x < x ? lo = mid : hi = mid; }
+      const at = line.getPointAtLength(lo); pin.style.left = `${at.x}px`; pin.style.top = `${at.y}px`;
+      return lo / len;
+    });
+    line.style.strokeDasharray = len;
+    draw();
+  };
+  lay();
+  if ('ResizeObserver' in window) new ResizeObserver(lay).observe(box); else addEventListener('resize', lay);
+  addEventListener('scroll', () => {
+    raf ||= requestAnimationFrame(draw);
+    if (van && !calm) { van.classList.add('moving'); clearTimeout(idle); idle = setTimeout(() => van.classList.remove('moving'), 160); }
+  }, {passive: true});
+});
 
 /* hero: the background clip loads only for visitors who haven't asked for less motion or data; it stops while off screen and can be paused */
 (() => {
@@ -720,33 +554,59 @@ $('#form').addEventListener('submit', e => {
   else play();
 })();
 
-/* how it works: the four steps light up in turn, each dial filling like a timer before the line runs on to the next */
+/* how it works: the four steps light up in turn while the line under them fills; pointing at a step jumps to it */
 (() => {
-  const box = $('.hw-steps'); if (!box) return;
-  const steps = [...box.querySelectorAll('.hw-step')], n = steps.length;
-  const set = i => steps.forEach((el, k) => { el.classList.toggle('done', k < i); el.classList.toggle('on', k === i); });
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { set(n); return; }
-  const STEP = 2400, HOLD = 2600;
-  box.style.setProperty('--t', `${STEP}ms`);
+  const box = $('.how-steps'), bar = $('.how-line'); if (!box || !bar) return;
+  const steps = [...box.children], dots = [...bar.querySelectorAll('span')], n = steps.length;
+  const set = i => { steps.forEach((el, k) => el.classList.toggle('on', k === i)); dots.forEach((el, k) => el.classList.toggle('on', k <= i)); };
+  if (!('IntersectionObserver' in window) || calm) { set(0); return; }
+  const STEP = 2600;
   let i = 0, timer = 0, seen = false;
+  const fill = (p, ms) => { bar.style.setProperty('--t', `${ms}ms`); bar.style.setProperty('--p', p); };
   const run = () => {
     clearTimeout(timer);
     if (!seen) return;
-    if (i > n) { // start over: clear everything in one frame, with no backwards animation
-      i = 0; box.classList.add('snap'); set(-1); box.offsetWidth; box.classList.remove('snap');
-    }
-    set(i);
-    timer = setTimeout(() => { i++; run(); }, i === n ? HOLD : STEP);
+    if (i >= n) { i = 0; fill(0, 0); bar.offsetWidth; } // start over with no backwards animation
+    set(i); fill((i + 1) / n, STEP);
+    timer = setTimeout(() => { i++; run(); }, STEP + (i === n - 1 ? 1400 : 0));
   };
+  steps.forEach((el, k) => el.addEventListener('pointerenter', () => { if (k === i) return; i = k; fill(k / n, 0); bar.offsetWidth; run(); }));
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? run() : clearTimeout(timer); }, {threshold: .3}).observe(box);
 })();
 
-/* fleet: the X by each problem and the check by each fix draw in as the card comes into view */
+/* pricing: three tabs, one panel showing. The tabs change by themselves every few seconds while the section is on screen
+   (a red line fills along the active tab to show it); they wait while the pointer or keyboard focus is on the block.
+   Without JavaScript all three panels simply show in a column. */
 (() => {
-  const cards = [...document.querySelectorAll('.tk')]; if (!cards.length) return;
-  if (!('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('x-on')); return; }
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('x-on'); io.unobserve(e.target); } }), {threshold: .45});
-  cards.forEach(c => io.observe(c));
+  const pr = $('.pr'); if (!pr) return;
+  const tabs = [...pr.querySelectorAll('[role="tab"]')], panels = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
+  const DWELL = 5000;
+  let cur = 0, timer = 0, seen = false, over = false;
+  const pick = (i, focus) => {
+    cur = i;
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; panels[k].hidden = k !== i; });
+    if (focus) tabs[i].focus();
+  };
+  const auto = () => {
+    clearTimeout(timer); pr.classList.remove('run');
+    if (calm || !seen || over || pr.matches(':focus-within')) return;
+    pr.offsetWidth; pr.classList.add('run'); // restarts the line on the active tab
+    timer = setTimeout(() => { pick((cur + 1) % tabs.length); auto(); }, DWELL);
+  };
+  pr.style.setProperty('--dwell', `${DWELL}ms`);
+  pr.classList.add('js'); pick(0);
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { pick(i); auto(); });
+    t.addEventListener('keydown', e => {
+      const d = {ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1}[e.key];
+      if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
+    });
+  });
+  pr.addEventListener('pointerenter', () => { over = true; auto(); });
+  pr.addEventListener('pointerleave', () => { over = false; auto(); });
+  pr.addEventListener('focusin', auto);
+  pr.addEventListener('focusout', () => setTimeout(auto));
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { seen = e.isIntersecting; auto(); }, {threshold: .35}).observe(pr);
 })();
 
 /* quick answers: a small scripted helper (no server, no AI). It matches keywords to the facts already on this page,

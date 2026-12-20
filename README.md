@@ -27,10 +27,10 @@ The site is deployed to Vercel, on the `teamzain` account, as the project `mands
 
 ```
 index.html          Page markup, inline SVG illustrations, SEO + schema.org data
-css/styles.css      All styles (light and dark themes via light-dark())
+css/styles.css      All styles
 js/loader.js        Animated M&S loader shown while the page loads
-js/main.js          Car diagram, services list, service-area map + city checker,
-                    step timers, hero video, quick-answers chat, FAQ, booking form
+js/main.js          Car diagram, services, service-area map + city checker, route lines,
+                    step cards, pricing tabs, hero video, quick-answers chat, FAQ, booking form
 tools/grade.py      The shared colour grade for photos and video (not deployed)
 tools/build_areas.py  Builds the city pages from tools/areas.json (not deployed)
 areas/              City pages (generated)
@@ -39,13 +39,58 @@ assets/video/       Hero background clip (two sizes) and its original
 assets/favicon.svg  M&S mark
 ```
 
+## Current design (20 December 2026 redesign)
+
+**This section describes the site as it is now.** Everything under "Earlier rounds" further down is history: it explains where copy and decisions came from, but the layouts it describes were replaced.
+
+The page was rebuilt from Sania's Loom review (19 December) with two layout references the client side picked: [zinca.webflow.io](https://zinca.webflow.io/) and [cargonic.webflow.io](https://cargonic.webflow.io/). The layouts are borrowed, not the content: all copy, prices and policies still come from the current site, and the accent stays M&S red.
+
+- **Look:** a warm light-grey page with near-black and white rounded panels set in from the screen edge. Dark panels carry a small notch tab at the top. Each section opens with a pill tag (dot + label). Buttons are pills with a round arrow badge.
+- **Type:** Chakra Petch for headings and figures, Inter Tight for text, Archivo only for the M&S logo.
+- **Colours:** red `#d1202b`, ink `#0b0b0d`, page `#ecebe6`, amber `#ffb400` for stars only. Tokens are at the top of `css/styles.css`.
+- **Route line (from Cargonic):** a red line that draws itself as you scroll and lights each pin it passes. In "Mobile car repair" the M&S van rides the line past Your driveway, Your workplace and The roadside, and each card turns from grey to colour as the van reaches it. The van is timed to the cards, not the line: it reaches the middle pin once a bit more than half of the cards' height is on screen (the `.58` in the route code). The footer has a second line from "Garland, our base" to "You". Code: "route lines" in `js/main.js`; markup: any block with `data-route`.
+- **Page order:** header → emergency strip → makes → about and trust figures → services → "Point to where it hurts" → mobile repair → how it works → booking → why choose us and comparison → service area map and cities → pricing → fleet → reviews → FAQ → footer.
+
+What each piece of the Loom feedback became:
+
+| Feedback | On the page |
+|---|---|
+| Google rating at the top, like Prizm | White rating pill (5.0, 13 Google reviews) above the headline, linking to the listing, beside an "Open 24/7" pill |
+| Booking faster | Booking card in the header (pick a need, city or ZIP, phone, "Continue booking" carries the answers into the full form). A red "Book a visit" button stays in the menu bar, and phones keep a Call now / Book bar |
+| Blank space beside the booking form | The booking panel now has the heading, three reassurance points and the contact buttons on the left, with the form in a white card on the right |
+| A "why us" section | "Why drivers choose M&S": five cards (photo card, two promises, the Google rating in red, a dark checklist), then the side-by-side comparison |
+| "We repair all vehicle manufacturers" | Strip under the emergency band: two rows of tiles moving in opposite directions, each with the make's logo and name. The logos are in `assets/makes/` (from the MIT-licensed `@cardog-icons/core` set, v1.2.0); the marks themselves belong to their makers and are shown only to say which vehicles M&S works on. **Salah should confirm the list** (`MAKES` in `js/main.js`) |
+| All cities in the 30-mile radius, with click-through | Service area panel: road map, city checker, a card per city page, and a chip for every other city on file |
+| Emergency with animation and the number; also in the menu | Red strip directly under the header: moving hazard stripes, a ringing phone inside pulsing rings, the number in large type, "Send a priority request". The menu has a blinking "Emergency 24/7" link |
+| Same sections as his site, nothing missing | Warranty and service details (pricing tabs), services, reviews, three-step request (our four steps), service area, emergency, final call to action. Left out on purpose: the "Online Mechanic" video service |
+| English / Spanish toggle | The Español button (bottom right) |
+
+Sections:
+
+- **Header:** a floating pill bar. Dark glass over the header photo, white once you scroll. Below 1180px the links fold into a menu button.
+- **Hero:** the looping clip inside a rounded panel, the three-line headline, call and book buttons, the booking card, the "At a glance" ticker and a "Scroll for more" notch.
+- **About:** the heading lights up word by word as it scrolls into view, with the driveway photo beside it. Under it, the "Why drivers trust us" statement and four figures that count up (10+, 24/7, 24 mo, $120).
+- **Services:** three large cards (Find the problem, Keep it running, Repair it right) holding all 17 services. On wide, tall screens each card slides up over the one before it. Every row starts a booking for that service. Photos are set in `SVC_IMG` in `js/main.js`.
+- **How it works:** four cards; the active one turns black while a line fills underneath. Pointing at a card jumps to it.
+- **Pricing:** three tabs (Diagnostic, Repair warranty, Oil change) that change by themselves every 5 seconds while the section is on screen (`DWELL` in `js/main.js`); a red line fills along the active tab. They wait while the pointer or keyboard focus is on the block, and don't move at all with reduced motion on. Without JavaScript all three panels show in a column.
+- **Fleet:** six problem and fix cards in a dark panel, then the free first-vehicle check.
+- **Reviews:** the Google rating card. Review text is still not copied onto the page (see "Reviews" under the December review round); add permitted reviews to `REVIEWS` in `js/main.js` and cards appear under the rating.
+- **Footer:** a closing call to action with the second route line, link columns (including every city page), and a large moving M&S Auto Mechanic wordmark.
+- **City pages:** rebuilt in the same design by `tools/build_areas.py`.
+
+Motion runs only when `main.js` adds the `motion` class; with JavaScript off or reduced motion on, everything shows at once and the route lines are fully drawn. The word-by-word headings are put back into whole sentences before the Español button translates the page, because machine translation needs full sentences.
+
+The previous design is in git history on `main` (commit 79fd39c). `css/styles.css` was rewritten from scratch for this round, so class names from earlier rounds (`vx-`, `svx-`, `tk-`, `hw-`, `tb-`) no longer exist.
+
+## Earlier rounds (history)
+
 ### Loader
 
-The page opens on a loader that is just the M&S logo: on a dark screen, the red badge flips around in 3D like a coin, pausing face-on between flips, with a soft shadow underneath that narrows as it turns. It stays at least 1.6 s and at most about 5 s, then wipes up (dark layer, then red) and the hero animates in.
+The page opens on a loader where the M&S logo is built in front of you: a white outline traces the badge, the red plate wipes in from the left, the letters M, & and S rise into place one after another, "Mobile mechanic" settles underneath and a shine passes over the badge. It stays at least 2.4 s and at most about 5 s, then wipes up (dark layer, then red) and the hero animates in.
 
 - Timing lives at the top of `js/loader.js` (`MIN`, `MAX`); the look is in the `page loader` section of `css/styles.css`.
 - Open `index.html?hold-loader` to keep the loader on screen while you style it.
-- Safe fallbacks: without JavaScript it never shows; if the script fails it hides itself after 7 s; with reduced motion turned on the logo stays still.
+- Safe fallbacks: without JavaScript it never shows; if the script fails it hides itself after 7 s; a timer clears it even when the tab is in the background; with reduced motion turned on the finished logo shows with no build-up.
 
 Content that repeats (car systems, services, cities, FAQ) lives as arrays at the top of each section in `js/main.js` — edit the data there, not the HTML.
 
@@ -234,9 +279,7 @@ A round "Español" button sits at the bottom right, just above the Call/Book bar
 
 ## Design
 
-- **Typeface:** Parkinsans (Google Fonts) everywhere, with Archivo kept for the logo.
-- **Colours:** M&S red `#d1202b`, ink `#151416`, warm grey `#f5f3ef`, night `#141217`.
-- **Sections:** see the page order under "December 2026 review round".
+- See "Current design" near the top for the typefaces, colours and page order.
 - On phones, Call / Book buttons stay pinned to the bottom of the screen.
 
 All copy, prices and policies come from the current site. Nothing is invented. There are no testimonials: the review cards are empty slots until real Google reviews are pasted into `REVIEWS` in `js/main.js`, and the review buttons link to Google.
@@ -252,7 +295,7 @@ All copy, prices and policies come from the current site. Nothing is invented. T
 - [ ] **Hero video** — the clip is stock. Film the M&S van and Salah working in a driveway (10 seconds, landscape) so the header shows the real branding, then swap the files as described above.
 - [ ] **Google reviews** — the rating card links to the listing. Review text needs each reviewer's permission or the Places API. Keep the review count current.
 - [ ] **Chat** — the helper is scripted. A live chat or AI assistant would need a service and someone to answer.
-- [ ] **Self-host the fonts** (Parkinsans and Archivo) — for speed and to work offline.
+- [ ] **Self-host the fonts** (Chakra Petch, Inter Tight and Archivo) — for speed and to work offline.
 - [ ] **Salah's M3** — if Salah has his own M3 (or a photo of one he worked on), it could sit beside the "Salah's favorite car" line in About. A real car would work there where a stock one didn't.
 - [ ] **Real photos** — the stock photos were refreshed so no photo now shows up more than twice (see the photo table), but real photos of Salah, the van or real jobs (or the van video for the About section) would beat them.
 - [ ] **Service-area checker** — distances are straight-line estimates from Garland 75040; the page tells visitors their address is confirmed at booking.
