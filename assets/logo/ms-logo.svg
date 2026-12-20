@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300">
+  <defs><linearGradient id="g" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#e3323c"/><stop offset="1" stop-color="#c01b25"/></linearGradient></defs>
+  <g transform="skewX(-11) translate(58 0)">
+    <rect x="20" y="40" width="560" height="220" rx="22" fill="url(#g)"/>
+    <rect x="20" y="246" width="560" height="14" fill="#000" opacity=".2"/>
+  </g>
+  <text x="320" y="210" text-anchor="middle" fill="#fff" font-family="Archivo, 'Arial Black', Arial, sans-serif" font-style="italic" font-weight="900" font-size="150">M&amp;S</text>
+</svg>

@@ -1,0 +1,278 @@
+{
+ "dallas": {
+  "h1": "Mobile mechanic in Dallas, TX",
+  "title": "Mobile mechanic in Dallas, TX | M And S Auto Mechanic",
+  "desc": "Request a mobile mechanic in Dallas if your car won’t start or your transmission slips. We review requests at homes and workplaces and check the service address before confirming.",
+  "intro": "Request a mobile mechanic in Dallas if your car won’t start or your transmission slips. We review requests at homes and workplaces and check the service address before confirming.",
+  "before": "If your car is downtown or in a parking structure, include the garage level, clearance and any access restrictions. We’ll confirm whether we can work safely there.",
+  "services": [
+   "Computer diagnostics",
+   "No-start diagnostics",
+   "Transmission service",
+   "Oil and filter changes",
+   "Brake repair",
+   "Engine diagnostics and repair",
+   "Electrical diagnostics",
+   "Hybrid battery diagnostics"
+  ],
+  "faqs": [
+   [
+    "Can I request a visit to a parking garage in Dallas?",
+    "Include the garage level, clearance, permission to work there and whether the vehicle can move. We check whether there’s enough space to work safely."
+   ],
+   [
+    "What should I report if my transmission slips?",
+    "Tell us which shifts are affected and whether you noticed a delay or fluid underneath. We’ll review whether the diagnosis can start at your location or the job may need a garage."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ },
+ "garland": {
+  "h1": "Mobile mechanic in Garland, TX",
+  "title": "Mobile mechanic in Garland, TX | M And S Auto Mechanic",
+  "desc": "Based in Garland near ZIP 75040, we take mobile service requests for cars that won’t start, weak batteries and electrical faults at home or at work. Tell us what happens when you try to start the car.",
+  "intro": "Based in Garland near ZIP 75040, we take mobile service requests for cars that won’t start, weak batteries and electrical faults at home or at work. Tell us what happens when you try to start the car.",
+  "before": "If the vehicle won’t move, describe where it’s parked and whether we can reach the front and both sides. Tell us if the space is shared or requires permission.",
+  "services": [
+   "No-start diagnostics",
+   "Batteries and charging",
+   "Electrical diagnostics",
+   "Starters and alternators",
+   "Computer diagnostics",
+   "Oil and filter changes",
+   "Brake repair",
+   "Engine diagnostics and repair",
+   "Transmission service",
+   "Hybrid battery diagnostics"
+  ],
+  "faqs": [
+   [
+    "My car only clicks when I try to start it in Garland. What should I send?",
+    "Tell us whether you hear one click or several, whether the lights dim and when the car last started. These details help us plan the starting and charging checks."
+   ],
+   [
+    "Can you review an electrical fault at my workplace in Garland?",
+    "Send the workplace address, where the vehicle is parked and which lights or accessories fail. We’ll review access and what can be done there before confirming."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ },
+ "plano": {
+  "h1": "Mobile mechanic in Plano, TX",
+  "title": "Mobile mechanic in Plano, TX | M And S Auto Mechanic",
+  "desc": "Request preventive maintenance, brake diagnosis or a pre-purchase inspection in Plano. Provide your ZIP and the exact location for coverage review.",
+  "intro": "Request preventive maintenance, brake diagnosis or a pre-purchase inspection in Plano. Provide your ZIP and the exact location for coverage review.",
+  "before": "For service at a workplace or at a seller’s address, confirm permission to work in the lot and share arrival instructions in your request.",
+  "services": [
+   "Preventive maintenance",
+   "Pre-purchase inspections",
+   "Brake repair",
+   "Computer diagnostics",
+   "Oil and filter changes",
+   "Engine diagnostics and repair",
+   "Transmission service",
+   "Electrical diagnostics",
+   "Hybrid battery diagnostics"
+  ],
+  "faqs": [
+   [
+    "Can I request a used-car inspection at a seller’s location in Plano?",
+    "Share the address and confirm the seller allows access. We’ll review where the vehicle is parked and what checks can be done there."
+   ],
+   [
+    "What’s included in a full synthetic oil change?",
+    "A full synthetic oil change includes the oil filter."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ },
+ "richardson": {
+  "h1": "Mobile mechanic in Richardson, TX",
+  "title": "Mobile mechanic in Richardson, TX | M And S Auto Mechanic",
+  "desc": "Request mobile help in Richardson for warning lights, cooling issues or trouble starting. Tell us when the symptoms began and whether the vehicle can move.",
+  "intro": "Request mobile help in Richardson for warning lights, cooling issues or trouble starting. Tell us when the symptoms began and whether the vehicle can move.",
+  "before": "At an apartment, office or campus lot, add the building or entrance and note any parking permits or gates so we can review access before confirming.",
+  "services": [
+   "Cooling systems",
+   "No-start diagnostics",
+   "Computer diagnostics",
+   "Oil and filter changes",
+   "Brake repair",
+   "Engine diagnostics and repair",
+   "Transmission service",
+   "Electrical diagnostics",
+   "Hybrid battery diagnostics"
+  ],
+  "faqs": [
+   [
+    "What should I report if my car overheats in Richardson?",
+    "Tell us when the temperature rises, whether you saw a coolant leak and if the vehicle can be moved safely. Include the address where it’s parked."
+   ],
+   [
+    "Can you check a dashboard warning in a shared lot?",
+    "Send the warning light or message, how the vehicle is running and any gate or parking restrictions. We’ll review access before confirming a visit."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ },
+ "frisco": {
+  "h1": "Mobile mechanic in Frisco, TX",
+  "title": "Mobile mechanic in Frisco, TX | M And S Auto Mechanic",
+  "desc": "Request maintenance at your home or workplace in Frisco, from oil and filter changes to checks for brake noise or steering vibration. Share the vehicle details so we can review what the job needs.",
+  "intro": "Request maintenance at your home or workplace in Frisco, from oil and filter changes to checks for brake noise or steering vibration. Share the vehicle details so we can review what the job needs.",
+  "before": "For an oil change or brake inspection, tell us whether the vehicle is in a driveway or a workplace lot and whether the space is level. Include the last service mileage if you know it.",
+  "services": [
+   "Oil and filter changes",
+   "Preventive maintenance",
+   "Brake repair",
+   "Suspension and steering",
+   "Computer diagnostics",
+   "Engine diagnostics and repair",
+   "Transmission service",
+   "Electrical diagnostics",
+   "Hybrid battery diagnostics"
+  ],
+  "faqs": [
+   [
+    "Can I request more than one maintenance item in Frisco?",
+    "List each item and provide the year, make and model. We’ll review the parts, workspace and whether the jobs can be handled together."
+   ],
+   [
+    "What should I tell you about brake noise?",
+    "Describe the sound and when you hear it. Tell us whether the pedal feels different or whether the car vibrates while braking."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ },
+ "carrollton": {
+  "h1": "Mobile mechanic in Carrollton, TX",
+  "title": "Mobile mechanic in Carrollton, TX | M And S Auto Mechanic",
+  "desc": "If a hybrid warning appears or your car hesitates when shifting in Carrollton, request a mobile assessment at home or work. We’ll review the symptoms, access and whether the work may need garage equipment.",
+  "intro": "If a hybrid warning appears or your car hesitates when shifting in Carrollton, request a mobile assessment at home or work. We’ll review the symptoms, access and whether the work may need garage equipment.",
+  "before": "Provide the dashboard message and say whether the vehicle can move. For a shared lot, include the entrance, any gate instructions and permission to work on the vehicle.",
+  "services": [
+   "Hybrid battery diagnostics",
+   "Transmission service",
+   "Electrical diagnostics",
+   "Computer diagnostics",
+   "Oil and filter changes",
+   "Brake repair",
+   "Engine diagnostics and repair"
+  ],
+  "faqs": [
+   [
+    "Can I request a hybrid battery diagnosis in Carrollton?",
+    "Share the make, model, warning message and any change in the charge display. We’ll review what can be checked at your location."
+   ],
+   [
+    "What happens if the transmission work needs a shop?",
+    "Some jobs need garage equipment. We’ll review the estimate and your approval first and discuss any transport arrangements separately."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ },
+ "dallas-fort-worth": {
+  "h1": "Mobile mechanic in Dallas–Fort Worth, TX",
+  "title": "Mobile mechanic in Dallas–Fort Worth, TX | M And S Auto Mechanic",
+  "desc": "Request a mobile mechanic at home or work in Dallas–Fort Worth, including for engine, transmission and hybrid diagnostics. We check your service address against our coverage within 30 miles of Garland ZIP 75040.",
+  "intro": "Request a mobile mechanic at home or work in Dallas–Fort Worth, including for engine, transmission and hybrid diagnostics. We check your service address against our coverage within 30 miles of Garland ZIP 75040.",
+  "before": "If a major repair requires garage equipment, we’ll discuss the estimate, approval and separate transport arrangements with you.",
+  "services": [
+   "Engine diagnostics and repair",
+   "Transmission service",
+   "Hybrid battery diagnostics",
+   "Computer diagnostics",
+   "Oil and filter changes",
+   "Brake repair",
+   "Electrical diagnostics"
+  ],
+  "faqs": [
+   [
+    "When can I contact you, and what languages do you speak?",
+    "Service is available 24/7 in English and Spanish."
+   ],
+   [
+    "What if my repair needs a garage?",
+    "We offer mobile service and garage options for complex repairs."
+   ],
+   [
+    "How do I know if you serve my address?",
+    "We check your service address before confirming. Eligible locations are within 30 miles of Garland ZIP 75040."
+   ],
+   [
+    "How much does a diagnosis cost?",
+    "The diagnostic fee is $120. We waive it when we complete the repair and provide both parts and labor."
+   ],
+   [
+    "What is the repair warranty?",
+    "Parts · 24 months or 24,000 miles, whichever comes first. Labor · 12 months or 12,000 miles, whichever comes first."
+   ]
+  ]
+ }
+}
