@@ -10,7 +10,7 @@ Not deployed (the tools folder is in .vercelignore); only its output in areas/ i
 import json, math, html, os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '84'  # keep in step with the ?v= on index.html
+V = '86'  # keep in step with the ?v= on index.html
 BASE = (32.9126, -96.6389)  # Garland, the same point js/main.js measures from
 CITIES = {  # slug: (name, lat, lon)
     'dallas': ('Dallas', 32.7767, -96.7970), 'garland': ('Garland', 32.9126, -96.6389), 'plano': ('Plano', 33.0198, -96.6989),

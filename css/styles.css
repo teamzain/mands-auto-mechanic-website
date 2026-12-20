@@ -449,7 +449,7 @@ textarea{min-height:104px;resize:vertical}
 .cmp-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:30px;align-items:end;margin-bottom:30px}
 .cmp-head>p{color:var(--mute)}
 .cmp-scroll{overflow-x:auto}
-.cmp-t{width:100%;min-width:660px;border-collapse:separate;border-spacing:0}
+.cmp-t{width:100%;border-collapse:separate;border-spacing:0}
 .cmp-t th,.cmp-t td{padding:15px 18px;text-align:center;border-bottom:1px solid var(--line)}
 .cmp-t tbody th,.cmp-t tfoot th{text-align:left;font-weight:500}
 .cmp-t thead th{font:600 14px/1 var(--body);color:var(--mute);vertical-align:bottom}
@@ -841,6 +841,24 @@ body{top:0!important}
   .how-step{min-height:0}
   .how-time{margin-top:26px}
   .bn-photo{min-height:420px}
+  /* comparison table: all four columns fit the screen, so nothing scrolls sideways */
+  .cmp{padding:22px 12px 14px}
+  .cmp-head{padding-inline:6px;margin-bottom:20px}
+  .cmp-scroll{overflow:visible}
+  .cmp-t{table-layout:fixed}
+  .cmp-t thead th:first-child{width:40%}
+  .cmp-t .ms-col{width:20%}
+  .cmp-t th,.cmp-t td{padding:12px 3px}
+  .cmp-t tbody th,.cmp-t tfoot th{padding:12px 8px 12px 6px;font-size:13.5px;line-height:1.35}
+  .cmp-t thead th{font-size:11px;line-height:1.2}
+  .cmp-t thead .ms-col{padding-top:14px;border-radius:14px 14px 0 0}
+  .cmp-t tfoot .ms-col{padding-bottom:16px;border-radius:0 0 14px 14px}
+  .cmp-t tfoot td{font-size:12.5px;line-height:1.25}
+  .cmp-t .mark{padding:4px 7px 3px}
+  .cmp-t .mark span{font-size:15px}
+  .cmp-t td .i{font-size:17px}
+  .cmp-t td.ms-col .i{width:24px;height:24px;padding:5.5px}
+  .cmp-txt{font-size:12px}
   #form{grid-template-columns:repeat(2,minmax(0,1fr))}
   .c2,.c3,.c6{grid-column:1/-1}
   .send .btn{width:100%}
@@ -860,6 +878,15 @@ body{top:0!important}
   .mbar .btn{min-height:48px}
   .menu-open~* .mbar,.menu-open~.mbar,.menu-open~.xlate,.menu-open~.chat{display:none}
   .ap-facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:360px){
+  .cmp{padding-inline:8px}
+  .cmp-t thead th:first-child{width:37%}
+  .cmp-t .ms-col{width:19%}
+  .cmp-t thead th{font-size:10px;letter-spacing:-.01em}
+  .cmp-t .mark{padding:3px 5px 2px}
+  .cmp-t .mark span{font-size:13px}
+  .cmp-t tbody th,.cmp-t tfoot th{font-size:13px;padding-right:6px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
